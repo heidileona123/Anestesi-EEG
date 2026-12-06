@@ -261,8 +261,9 @@ body.tts .ttsbtn[aria-pressed="true"]{background:var(--accent);color:var(--accen
 .figzoom .fzbar button{border:1px solid var(--line,#C9D3CF);background:var(--card,#fff);color:var(--ink,#14201E);
  border-radius:10px;padding:8px 14px;font-size:.9375rem;font-weight:600;cursor:pointer;min-width:44px}
 .figzoom .fzbar .fzsp{flex:1 1 auto;font-size:.8125rem;color:var(--muted,#4F615E)}
-.figzoom .fzview{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;align-items:center;justify-content:center}
-.figzoom .fzview>svg,.figzoom .fzview>img{display:block;width:var(--fzw,900px);max-width:none;height:auto}
+.figzoom .fzview{flex:1 1 auto;position:relative;overflow:hidden;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+.figzoom .fzwrap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.figzoom .fzwrap>svg,.figzoom .fzwrap>img{display:block;width:var(--fzw,900px);max-width:none;height:auto;pointer-events:none}
 .bkon>ellipse,.bkon>rect,.bkon>circle,.bkon>path{stroke:var(--ink,#14201E);stroke-width:2.6;paint-order:stroke}
 [data-bkwired]{cursor:pointer}
 .ttsnote{font-size:.84rem;color:var(--muted);margin:4px 0 0}
@@ -609,24 +610,24 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figure: Sleigh’s two images. Schematic. The colour of the switches is added here, not Sleigh’s.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSub"><span class="bkdot" style="background:#9FB8D8"></span> The submarine: why the image fails</button><div class="bkd" hidden>
+      <li data-bk="fuSub"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSub"><span class="bkdot" style="background:#9FB8D8"></span> The submarine: why the image fails</button><div class="bkd" hidden>
         <p>In the depth image the patient “dives” to different depths, and the drug concentration is the ballast tank that holds her there. Sleigh’s point is that the transition is not smooth the way a descent is: the dose–response curves are often very steep. It resembles something switching off more than something sinking.</p>
         <p>And the depth image has only one axis. Everything happening to the patient must then be pressed onto that single scale, and that is exactly what does not work: the same patient can be “deep” and “light” at once, with burst suppression in the brain and movement at incision.</p>
         <p class="small">Source: Sleigh 2011</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuBox"><span class="bkdot" style="background:#8FE6B4"></span> The fuse board: what the image does better</button><div class="bkd" hidden>
+      <li data-bk="fuBox"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuBox"><span class="bkdot" style="background:#8FE6B4"></span> The fuse board: what the image does better</button><div class="bkd" hidden>
         <p>Sleigh proposes thinking of the anaesthetic agents as switching off a series of nearly binary switches in different parts of the nervous system. Instead of asking whether the depth is right, one asks whether each of several partly connected systems has been switched off.</p>
         <p>It is a better model for two reasons. The switches are nearly binary, off or on, which fits the steep dose–response curves. And they sit at different places in the nervous system, so they can be in different positions at the same time.</p>
         <p class="small">Source: Sleigh 2011</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw1"><span class="bkdot" style="background:#8FE6B4"></span> The seven questions, and what they correspond to</button><div class="bkd" hidden>
+      <li data-bk="fuSw1"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw1"><span class="bkdot" style="background:#8FE6B4"></span> The seven questions, and what they correspond to</button><div class="bkd" hidden>
         <p>Sleigh’s questions are: have I switched off the patient’s (1) memory, (2) consciousness, (3) noxious activation, (4) autonomic responses, (5) somatic responses, (6) hyperalgesia after surgery and (7) immune-inflammatory responses?</p>
         <p>The first five correspond to the components you know: amnesia, hypnosis, nociception, haemodynamic stability and akinesia. The last two, hyperalgesia and immune response, are consequences of the anaesthetic and the surgery rather than components, and they are why the list is longer than the classical one.</p>
         <p><strong>And the list is examples, not a definitive list.</strong> Sleigh says so himself.</p>
         <p class="small">Source: Sleigh 2011</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw4"><span class="bkdot" style="background:#C98A1E"></span> Why only the top three are green</button><div class="bkd" hidden>
+      <li data-bk="fuSw4"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw4"><span class="bkdot" style="background:#C98A1E"></span> Why only the top three are green</button><div class="bkd" hidden>
         <p>The colour is added here, not Sleigh’s. It shows how far the EEG reaches. Sleigh holds that the EEG can answer <strong>the first two to three</strong> questions: memory, consciousness and something about noxious activation. The bottom four are amber because the EEG does not answer them. Autonomic responses are judged from the circulation, somatic responses from movement and neuromuscular monitoring, and hyperalgesia and immune response appear on no monitor at all.</p>
         <p>This is the practical consequence of the image. One number on a screen cannot answer seven questions. Sleigh therefore holds that separate monitors should be developed for each question rather than one monitor with one scale.</p>
         <p class="small">Source: Sleigh 2011. The colour coding is an interpretation from the source.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw7"><span class="bkdot" style="background:#8C8577"></span> What this is not</button><div class="bkd" hidden>
+      <li data-bk="fuSw7"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw7"><span class="bkdot" style="background:#8C8577"></span> What this is not</button><div class="bkd" hidden>
         <p>Sleigh 2011 is a short editorial in Anesthesiology, that is, an interpretation and an image, not a study. It has no data and does not test the model against anything. Sleigh declares no conflicts of interest.</p>
         <p>The image is worth including nonetheless because it gives usable language for something that recurs card after card: the components arrive at different doses, they sit in different places, and the agents hit them differently.</p>
         <p class="small">Source: Sleigh, Anesthesiology 2011;115:1149–50</p></div></li>
@@ -741,16 +742,16 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figure: where movement in response to noxious stimulation arises. Schematic, not anatomically accurate.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvKor"><span class="bkdot" style="background:#C98A1E"></span> 1. Cortex: consciousness, not movement</button><div class="bkd" hidden>
+      <li data-bk="mvKor"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvKor"><span class="bkdot" style="background:#C98A1E"></span> 1. Cortex: consciousness, not movement</button><div class="bkd" hidden>
         <p>Loss of consciousness and immobility are two different components with different sites of action. MAC does not measure consciousness; it measures the concentration at which half of patients do not move in response to a surgical stimulus. A patient can therefore be unconscious and still move, and conversely a patient can lie perfectly still and still be conscious. The latter is why neuromuscular blockade removes the clearest sign we have.</p>
         <p class="small">Sources: Perouansky et al. 2025; Morgan and Mikhail</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvHjs"><span class="bkdot" style="background:#C45BA8"></span> 2. The brainstem: it modulates the gain</button><div class="bkd" hidden>
+      <li data-bk="mvHjs"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvHjs"><span class="bkdot" style="background:#C45BA8"></span> 2. The brainstem: it modulates the gain</button><div class="bkd" hidden>
         <p>The brainstem does not generate the withdrawal reflex, but it sets the gain on it. Descending pathways from the rostral ventromedial medulla can both dampen and amplify the spinal response, and Jinks et al. 2010 showed that these pathways affect how much isoflurane is needed for immobility. So the brainstem is a volume control, not a sound source.</p>
         <p class="small">Source: Jinks et al. 2010. Rats and isoflurane. The head was fixed, and the RVM was not selectively lesioned.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvRyg"><span class="bkdot" style="background:#3E9E68"></span> 3. The spinal cord: this is where it happens</button><div class="bkd" hidden>
+      <li data-bk="mvRyg"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvRyg"><span class="bkdot" style="background:#3E9E68"></span> 3. The spinal cord: this is where it happens</button><div class="bkd" hidden>
         <p>Dette er hovedpoenget. Rotter med og uten forhjerne trengte like mye isofluran for å ligge i ro når halen ble klemt. Hos sju rotter ble forhjernen med hjernebarken sugd bort, med et snitt like foran colliculi i midthjernen, slik at hjernestamme og ryggmarg var igjen. MAC endret seg ikke. Gass gir altså immobilitet hovedsakelig i ryggmargen, og for inhalasjonsmidlene betyr hemming i bakhornet mindre enn undertrykking av motorisk utgang fra ventral horn. Barbiturater virker i større grad over ryggmargsnivå.</p>
         <p class="small">Sources: Rampil, Mason and Singh 1993; Jinks et al. 2010; Perouansky et al. 2025</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvMus"><span class="bkdot" style="background:#C96A47"></span> 4. The muscle itself: what the videos show</button><div class="bkd" hidden>
+      <li data-bk="mvMus"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvMus"><span class="bkdot" style="background:#C96A47"></span> 4. The muscle itself: what the videos show</button><div class="bkd" hidden>
         <p>The videos of frog legs twitching when salt is sprinkled on them show something further down still than the spinal cord. There is neither brain nor spinal cord left. The sodium depolarises remaining nerve endings and muscle fibres directly, and the contraction is driven by ATP still present in the tissue. So it is not a reflex at all.</p>
         <p><strong>Why it is worth mentioning anyway:</strong> it makes the ladder clear. Movement can arise without cortex, without brainstem and even without spinal cord. The further down the ladder movement arises, the less it says about consciousness. And that is precisely why movement is a poor measure of anaesthetic depth, and why the converse does not hold either: a patient lying still does not mean the patient is gone.</p>
         <p class="small">Interpretation from the sources. No peer-reviewed source has been found on salt and frog legs, and it is included as an illustration, not as documentation.</p></div></li>
@@ -1127,26 +1128,26 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figure: the four combinations of experience and recall. Schematic.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ3"><span class="bkdot" style="background:#3E9E68"></span> Bottom left: the goal</button><div class="bkd" hidden>
+      <li data-bk="awQ3"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ3"><span class="bkdot" style="background:#3E9E68"></span> Bottom left: the goal</button><div class="bkd" hidden>
         <p>No experience and no recall. This is what we aim for, and what the patient expects.</p>
         <p>Note all the same that we cannot tell this cell from the one to its right without testing the response. A patient lying still with a low EEG index may be in either.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#C98A1E"></span> Bottom right: connected consciousness without recall</button><div class="bkd" hidden>
+      <li data-bk="awQ4"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#C98A1E"></span> Bottom right: connected consciousness without recall</button><div class="bkd" hidden>
         <p>The patient responds to command but remembers nothing afterwards. This is far commoner than awareness with recall, which is why the cell is large in the figure.</p>
         <p><strong>The numbers:</strong> in a study of 260 patients at six centres, 4.6%, that is 12 of 260, responded to command after intubation. Five of the twelve reported pain. <strong>None of 253 asked had explicit recall.</strong> In another study of young adults, 11% responded.</p>
         <p>This is also where the main uncertainty lies: whether a response to command corresponds to the experience of an awake patient remains unresolved. See the cards below for the objections.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ2"><span class="bkdot" style="background:#C0392B"></span> Top right: awareness with recall</button><div class="bkd" hidden>
+      <li data-bk="awQ2"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ2"><span class="bkdot" style="background:#C0392B"></span> Top right: awareness with recall</button><div class="bkd" hidden>
         <p>The patient experiences something and remembers it afterwards. The incidence is 0.1 to 0.2%. This is what harms individuals badly, and what causes lasting psychological consequences.</p>
         <p>Neuromuscular blockade is associated with both a higher incidence and more distressing awareness. That is no coincidence: it removes precisely the sign we would otherwise have seen.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ1"><span class="bkdot" style="background:#8C8577"></span> Top left: report without experience</button><div class="bkd" hidden>
+      <li data-bk="awQ1"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ1"><span class="bkdot" style="background:#8C8577"></span> Top left: report without experience</button><div class="bkd" hidden>
         <p>This cell looks impossible, and that is exactly the point. How can anyone remember something they did not experience?</p>
         <p>The answer from the literature is that the cell contains no true episodic memory, but <em>reports</em>: false memories, dreams, experiences from emergence and later reconstruction. The Brice questions, used to detect awareness, can themselves elicit false reports or memories, and true and false reports cannot be reliably told apart.</p>
         <p><strong>And this is where the principled sentence belongs:</strong> the amnesia of general anaesthesia is not a primary failure of memory, but a failure of consciousness. A conscious experience that never existed cannot be reconstructed by memory afterwards.</p>
         <p class="small">See “Memory without consciousness?” under Discrepancies and disagreements between sources in the Sources tab.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awResp"><span class="bkdot" style="background:#4A6E8A"></span> Response: the third quantity, and the one you measure</button><div class="bkd" hidden>
+      <li data-bk="awResp"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awResp"><span class="bkdot" style="background:#4A6E8A"></span> Response: the third quantity, and the one you measure</button><div class="bkd" hidden>
         <p>The figure has two axes, but the clinic has three. Response is neither experience nor recall; it is simply the only one of the three you can observe directly.</p>
         <p><strong>And neuromuscular blockade removes it.</strong> You are then left with no access to any of the three, which is why the isolated forearm technique exists: it gives the patient one muscle to answer with.</p>
         <p>The converse holds too: absence of response is not proof of absence of experience. Dreams and REM sleep are everyday examples of experience without response.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#A39B8F"></span> What the figure does not show</button><div class="bkd" hidden>
+      <li data-bk="awQ4"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#A39B8F"></span> What the figure does not show</button><div class="bkd" hidden>
         <p>Implicit memory fits none of the four cells, because it is not recall in the ordinary sense. About a third of the cohorts and studies showed signs of it, but the figures do not apply to the risk for an individual patient.</p>
         <p>Nor does the figure show time. A patient can move between cells during an operation, and the published incidence figures apply to different time points and different populations. They therefore cannot be added together or compared directly.</p>
         <p class="small">Interpretation from the sources. See the cards in this subgroup for the sources behind each figure.</p></div></li>
@@ -1463,24 +1464,24 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figure: the arousal systems. Schematic, not anatomically accurate.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arLC"><span class="bkdot" style="background:#F0B9DF"></span> Locus coeruleus: noradrenaline</button><div class="bkd" hidden>
+      <li data-bk="arLC"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arLC"><span class="bkdot" style="background:#F0B9DF"></span> Locus coeruleus: noradrenaline</button><div class="bkd" hidden>
         <p>A small nucleus in the pons, the brain’s main source of noradrenaline, with wide projections upwards. It is central to wakefulness and attention, to the stress response and to the modulation of pain.</p>
         <p><strong>Why it is special under anaesthesia:</strong> dexmedetomidine inhibits the locus coeruleus, allowing the preoptic area to inhibit the arousal centres. That resembles the transition into NREM sleep, and is why dexmedetomidine produces a different picture from the GABAergic agents.</p>
         <p>And in the other direction: one hypothesis in the literature is that noradrenergic signalling maintains <em>connectedness</em>, since GABAergic agents weaken histamine and orexin but not noradrenaline. Alpha-2 agonists may therefore help to disconnect the patient. This is a hypothesis that needs testing.</p>
         <p class="small">See the cards on consciousness and networks in this subgroup.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arTMN"><span class="bkdot" style="background:#F7D49A"></span> TMN: histamine, and where GABA lands</button><div class="bkd" hidden>
+      <li data-bk="arTMN"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arTMN"><span class="bkdot" style="background:#F7D49A"></span> TMN: histamine, and where GABA lands</button><div class="bkd" hidden>
         <p>The tuberomammillary nucleus in the posterior hypothalamus is the brain’s histamine source and part of the ascending arousal system.</p>
         <p><strong>This is the site of action that explains a good deal.</strong> The GABAergic agents, propofol and the benzodiazepines, weaken histamine and orexin. That is one reason they produce a different EEG picture from dexmedetomidine, which instead works through noradrenaline and the locus coeruleus.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arOx"><span class="bkdot" style="background:#FF9F6E"></span> Orexin: mostly about emergence</button><div class="bkd" hidden>
+      <li data-bk="arOx"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arOx"><span class="bkdot" style="background:#FF9F6E"></span> Orexin: mostly about emergence</button><div class="bkd" hidden>
         <p>The orexin neurons in the lateral hypothalamus stabilise the waking state. In animals, inhibiting the orexin system delayed <strong>emergence without affecting induction</strong>. That is a good example of induction and emergence not being the same process run backwards.</p>
         <p>One hypothesis in the literature is that the orexin and noradrenaline systems stabilise the transition out of anaesthesia, and that this may explain why older patients and patients with narcolepsy show more inertia on emergence. It is a hypothesis, not a tested finding.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arVTA"><span class="bkdot" style="background:#B9A5FF"></span> VTA: dopamine, and active emergence</button><div class="bkd" hidden>
+      <li data-bk="arVTA"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arVTA"><span class="bkdot" style="background:#B9A5FF"></span> VTA: dopamine, and active emergence</button><div class="bkd" hidden>
         <p>The ventral tegmental area in the midbrain is a dopaminergic nucleus. Stimulation of many different regions can reverse anaesthesia in animals, including the thalamus, the ventral tegmental area, the locus coeruleus, the parabrachial nucleus, the basal forebrain and the prefrontal cortex.</p>
         <p><strong>Note the last point:</strong> no single structure is the key. That so many different places can wake an animal from anaesthesia is in itself an argument against anaesthesia switching off one site.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arPO"><span class="bkdot" style="background:#6FD3E8"></span> The preoptic area: the brake</button><div class="bkd" hidden>
+      <li data-bk="arPO"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arPO"><span class="bkdot" style="background:#6FD3E8"></span> The preoptic area: the brake</button><div class="bkd" hidden>
         <p>This is not an arousal system, it is the counterpart. The area in the anterior hypothalamus inhibits the arousal centres and is what engages when we fall asleep physiologically.</p>
         <p>That is why it is in the figure: dexmedetomidine does not work by damping the cortex directly, but by inhibiting the locus coeruleus so that this brake can act. It is the closest parallel to real sleep among the anaesthetic agents, and at the same time a reminder that the other agents do <em>not</em> work that way.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arRa"><span class="bkdot" style="background:#8FE6B4"></span> What this means in theatre</button><div class="bkd" hidden>
+      <li data-bk="arRa"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arRa"><span class="bkdot" style="background:#8FE6B4"></span> What this means in theatre</button><div class="bkd" hidden>
         <p><strong>Different agents, different sites, different EEG.</strong> Propofol, sevoflurane and xenon reduce activity in the thalamus and the ascending arousal network. Dexmedetomidine inhibits the locus coeruleus. Ketamine inhibits inhibitory interneurons and produces a hyperglutamatergic state. That is why the spectrograms look so different from agent to agent, and why one index cannot cover them all.</p>
         <p><strong>And the brainstem is also life-sustaining.</strong> The same regions that govern wakefulness lie close to those governing breathing, circulation and autonomic stability. That is part of why deeper anaesthesia is not free.</p>
         <p class="small">Interpretation from the sources. See the cards in this subgroup for the sources behind each point.</p></div></li>
@@ -7808,7 +7809,7 @@ const REFS=[
  ['Fisher RS, Cross JH, French JA, et al. Operational classification of seizure types by the International League Against Epilepsy: Position Paper of the ILAE Commission for Classification and Terminology. Epilepsia 2017;58:522–530.','https://doi.org/10.1111/epi.13670','The ILAE classification of seizure types: focal, generalized or unknown onset, awareness as a separate classifier, and which older terms have been abandoned.'],
  ['Trinka E, Cock H, Hesdorffer D, Rossetti AO, Scheffer IE, Shinnar S, Shorvon S, Lowenstein DH. A definition and classification of status epilepticus – Report of the ILAE Task Force on Classification of Status Epilepticus. Epilepsia 2015;56:1515–1523.','https://pubmed.ncbi.nlm.nih.gov/26336950/','The definition of status epilepticus with the two time points t1 and t2, and a classification along four axes.'],
  ['Hirsch LJ, Fong MWK, Leitinger M, et al. American Clinical Neurophysiology Society\'s Standardized Critical Care EEG Terminology: 2021 Version. J Clin Neurophysiol 2021;38:1–29.','https://doi.org/10.1097/WNP.0000000000000806','The definitions behind the ICU EEG report: electrographic and electroclinical seizure and status, BIRDs, the ictal-interictal continuum and what definite evolution requires.'],
- ['Hight D, Gaskell AL, Kreuzer M, Voss LJ, García PS, Sleigh JW. Transient electroencephalographic alpha power loss during maintenance of general anaesthesia. Br J Anaesth.','https://boris.unibe.ch/130330','237 patients: unexpected loss of alpha power in 31%, median duration 103 seconds, strongly linked to body-cavity surgery. The authors hold that such losses can provide a helpful measure of unsuppressed nociception. The author of the app has read the accepted manuscript; year, volume and pages are unconfirmed.'],
+ ['Hight D, Gaskell AL, Kreuzer M, Voss LJ, García PS, Sleigh JW. Transient electroencephalographic alpha power loss during maintenance of general anaesthesia. Br J Anaesth 2019;122:635-42.','https://boris.unibe.ch/130330','237 patients: unexpected loss of alpha power in 31%, median duration 103 seconds, strongly linked to body-cavity surgery. The authors hold that such losses can provide a helpful measure of unsuppressed nociception. The author of the app has read the accepted manuscript; year, volume and pages are unconfirmed.'],
  ['Watson PL, Shintani AK, Tyson R, Pandharipande PP, Pun BT, Ely EW. Presence of electroencephalogram burst suppression in sedated, critically ill patients is associated with increased mortality. Crit Care Med 2008;36:3171–7.','https://doi.org/10.1097/CCM.0b013e318186b9ce','Burst suppression in 39% of 125 ventilated ICU patients, with no documented intent to induce it, and an adjusted hazard ratio of 2.04 for six-month mortality.'],
  ['Bienert A, Kusza K, Wawrzyniak K, et al. Assessing circadian rhythms in propofol PK and PD during prolonged infusion in ICU patients. J Pharmacokinet Pharmacodyn 2010;37:289–304.','https://doi.org/10.1007/s10928-010-9161-5','No circadian rhythm in propofol pharmacokinetics, pharmacodynamics or BIS in ICU patients on continuous infusion. Small study, 11 patients.'],
  ['García PS, Kreuzer M, Hight D, Sleigh JW. Effects of noxious stimulation on the electroencephalogram during general anaesthesia: a narrative review and approach to analgesic titration. Br J Anaesth 2021;126:445–57.','https://doi.org/10.1016/j.bja.2020.10.036','Beta arousal, paradoxical delta arousal and alpha dropout in response to nociceptive stimulation, that epidural blockade prevents the responses, and that surgical stimulation shifts the concentration–response curve.'],
@@ -9329,7 +9330,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
    if(d) d.hidden=open; li.classList.toggle('on',!open);
   });
  });
- document.querySelectorAll('[data-bkgo]').forEach(function(g){
+ document.querySelectorAll('[data-bkgo]:not(.bktog)').forEach(function(g){
   g.setAttribute('role','button'); g.setAttribute('tabindex','0');
   function go(){
    var li=document.querySelector('[data-bk="'+g.getAttribute('data-bkgo')+'"]');
@@ -9903,8 +9904,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
 
 </body></html>
 <script>(function(){
- var L={no:{z:'Forstørr',c:'Lukk',h:'Dra for å flytte. Bruk + og −.',s:'Stillbilde av figuren slik den var.'},
-        en:{z:'Enlarge',c:'Close',h:'Drag to move. Use + and −.',s:'A still of the figure as it was.'}};
+ var L={no:{z:'Forstørr',c:'Lukk',h:'Knip for å zoome. Dra for å flytte. Dobbelttrykk nullstiller.',s:'Stillbilde av figuren slik den var.'},
+        en:{z:'Enlarge',c:'Close',h:'Pinch to zoom. Drag to move. Double-tap resets.',s:'A still of the figure as it was.'}};
  var T=(document.documentElement.lang||'no').slice(0,2)==='en'?L.en:L.no;
  function open(node){
   var ov=document.createElement('div');ov.className='figzoom';
@@ -9929,14 +9930,83 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
    var vb=(node.getAttribute('viewBox')||'0 0 720 420').split(/[\s,]+/);
    ratio=(+vb[2]||720)/(+vb[3]||420);
   }
-  view.appendChild(cp);
+  var wrap=document.createElement('div');wrap.className='fzwrap';
+  wrap.appendChild(cp);view.appendChild(wrap);
   ov.appendChild(bar);ov.appendChild(view);document.body.appendChild(ov);
-  var W0=Math.max(240,window.innerWidth-24);
-  var w=Math.round(Math.max(240,Math.min(W0,(window.innerHeight-130)*ratio)));
-  function set(){ov.style.setProperty('--fzw',w+'px');}
-  set();
-  minus.onclick=function(){w=Math.max(220,Math.round(w/1.35));set();};
-  plus.onclick=function(){w=Math.min(6000,Math.round(w*1.35));set();};
+
+  /* Basisbredden er figuren tilpasset visningen ved skala 1. Zoom og
+     forflytning skjer deretter med transform, slik at knipe-gesten kan
+     styre den direkte uten at sidens egen zoom blandes inn. */
+  var VW=view.clientWidth||Math.max(240,window.innerWidth),
+      VH=view.clientHeight||Math.max(240,window.innerHeight-130);
+  var bw=Math.max(80,Math.min(VW,VH*ratio)), bh=bw/ratio;
+  ov.style.setProperty('--fzw',Math.round(bw)+'px');
+  var MINS=1, MAXS=8, s=1, tx=(VW-bw)/2, ty=(VH-bh)/2;
+
+  function clamp(){
+   var cw=bw*s, ch=bh*s;
+   if(cw<=VW){ tx=(VW-cw)/2; } else { tx=Math.min(0,Math.max(VW-cw,tx)); }
+   if(ch<=VH){ ty=(VH-ch)/2; } else { ty=Math.min(0,Math.max(VH-ch,ty)); }
+  }
+  function draw(){ clamp(); wrap.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; }
+  /* Zoom om et fast punkt i visningen, slik at det punktet ligger stille. */
+  function zoomAt(ns,px,py){
+   ns=Math.max(MINS,Math.min(MAXS,ns));
+   if(ns===s) return;
+   tx=px-(px-tx)*(ns/s); ty=py-(py-ty)*(ns/s); s=ns; draw();
+  }
+  function zoomMid(f){ zoomAt(s*f,VW/2,VH/2); }
+  draw();
+
+  minus.onclick=function(){zoomMid(1/1.35);};
+  plus.onclick=function(){zoomMid(1.35);};
+
+  function pt(t){ var r=view.getBoundingClientRect(); return {x:t.clientX-r.left,y:t.clientY-r.top}; }
+  var pan=null, pin=null, lastTap=0;
+
+  view.addEventListener('touchstart',function(e){
+   if(e.touches.length===2){
+    var a=pt(e.touches[0]), b=pt(e.touches[1]);
+    pin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
+    pan=null; e.preventDefault();
+   }else if(e.touches.length===1){
+    var p=pt(e.touches[0]); pan={x:p.x,y:p.y};
+    var now=Date.now();
+    if(now-lastTap<300){ s=1; tx=(VW-bw)/2; ty=(VH-bh)/2; draw(); lastTap=0; pan=null; e.preventDefault(); }
+    else lastTap=now;
+   }
+  },{passive:false});
+
+  view.addEventListener('touchmove',function(e){
+   if(pin&&e.touches.length===2){
+    var a=pt(e.touches[0]), b=pt(e.touches[1]);
+    var d=Math.hypot(a.x-b.x,a.y-b.y)||1;
+    zoomAt(pin.s0*(d/pin.d),pin.mx,pin.my); e.preventDefault();
+   }else if(pan&&e.touches.length===1){
+    var p=pt(e.touches[0]);
+    tx+=p.x-pan.x; ty+=p.y-pan.y; pan={x:p.x,y:p.y}; draw(); e.preventDefault();
+   }
+  },{passive:false});
+
+  view.addEventListener('touchend',function(e){
+   if(e.touches.length<2) pin=null;
+   if(e.touches.length===0) pan=null;
+  });
+  view.addEventListener('touchcancel',function(){pin=null;pan=null;});
+
+  /* Mus: dra for aa flytte, hjul med Ctrl for aa zoome. */
+  var md=null;
+  view.addEventListener('mousedown',function(e){md={x:e.clientX,y:e.clientY};e.preventDefault();});
+  window.addEventListener('mousemove',function(e){
+   if(!md) return; tx+=e.clientX-md.x; ty+=e.clientY-md.y; md={x:e.clientX,y:e.clientY}; draw();
+  });
+  window.addEventListener('mouseup',function(){md=null;});
+  view.addEventListener('dblclick',function(e){ var p=pt(e); zoomAt(s<2?2:1,p.x,p.y); });
+  view.addEventListener('wheel',function(e){
+   if(!e.ctrlKey&&!e.metaKey) return;
+   var p=pt(e); zoomAt(s*(e.deltaY<0?1.12:1/1.12),p.x,p.y); e.preventDefault();
+  },{passive:false});
+
   function shut(){ov.remove();document.removeEventListener('keydown',esc);}
   function esc(e){if(e.key==='Escape')shut();}
   cl.onclick=shut;document.addEventListener('keydown',esc);

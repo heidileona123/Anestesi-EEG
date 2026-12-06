@@ -262,8 +262,9 @@ body.tts .ttsbtn[aria-pressed="true"]{background:var(--accent);color:var(--accen
 .figzoom .fzbar button{border:1px solid var(--line,#C9D3CF);background:var(--card,#fff);color:var(--ink,#14201E);
  border-radius:10px;padding:8px 14px;font-size:.9375rem;font-weight:600;cursor:pointer;min-width:44px}
 .figzoom .fzbar .fzsp{flex:1 1 auto;font-size:.8125rem;color:var(--muted,#4F615E)}
-.figzoom .fzview{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;align-items:center;justify-content:center}
-.figzoom .fzview>svg,.figzoom .fzview>img{display:block;width:var(--fzw,900px);max-width:none;height:auto}
+.figzoom .fzview{flex:1 1 auto;position:relative;overflow:hidden;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+.figzoom .fzwrap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.figzoom .fzwrap>svg,.figzoom .fzwrap>img{display:block;width:var(--fzw,900px);max-width:none;height:auto;pointer-events:none}
 .bkon>ellipse,.bkon>rect,.bkon>circle,.bkon>path{stroke:var(--ink,#14201E);stroke-width:2.6;paint-order:stroke}
 [data-bkwired]{cursor:pointer}
 .ttsnote{font-size:.84rem;color:var(--muted);margin:4px 0 0}
@@ -611,24 +612,24 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figur: Sleighs to bilder. Skjematisk. Fargen på bryterne er lagt til her, ikke Sleighs.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSub"><span class="bkdot" style="background:#9FB8D8"></span> Ubåten: hvorfor bildet svikter</button><div class="bkd" hidden>
+      <li data-bk="fuSub"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSub"><span class="bkdot" style="background:#9FB8D8"></span> Ubåten: hvorfor bildet svikter</button><div class="bkd" hidden>
         <p>I dybdebildet «dykker» pasienten til ulike dyp, og legemiddelkonsentrasjonen er ballasttankene som holder henne der. Sleigh sitt poeng er at overgangen ikke er jevn slik en nedstigning er: dose-respons-kurvene er ofte svært bratte. Det ligner mer på at noe slår av enn på at noe synker.</p>
         <p>Og dybdebildet har bare én akse. Da må alt som skjer med pasienten presses inn på den ene skalaen, og det er nettopp det som ikke går: samme pasient kan være «dyp» og «lett» samtidig, med burst suppression i hjernen og bevegelse ved incision.</p>
         <p class="small">Kilde: Sleigh 2011</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuBox"><span class="bkdot" style="background:#8FE6B4"></span> Sikringsbrettet: hva bildet gjør bedre</button><div class="bkd" hidden>
+      <li data-bk="fuBox"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuBox"><span class="bkdot" style="background:#8FE6B4"></span> Sikringsbrettet: hva bildet gjør bedre</button><div class="bkd" hidden>
         <p>Sleigh foreslår å tenke på anestesimidlene som noe som slår av en rekke nesten binære brytere i ulike deler av nervesystemet. I stedet for å spørre om dybden er riktig, spør man om hvert av flere delvis sammenhengende systemer er slått av.</p>
         <p>Det er en bedre modell av to grunner. Bryterne er nesten binære, altså av eller på, og det passer med de bratte dose-respons-kurvene. Og de sitter på hvert sitt sted i nervesystemet, så de kan stå i ulik stilling samtidig.</p>
         <p class="small">Kilde: Sleigh 2011</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw1"><span class="bkdot" style="background:#8FE6B4"></span> De sju spørsmålene, og hva de tilsvarer</button><div class="bkd" hidden>
+      <li data-bk="fuSw1"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw1"><span class="bkdot" style="background:#8FE6B4"></span> De sju spørsmålene, og hva de tilsvarer</button><div class="bkd" hidden>
         <p>Sleighs spørsmål er: har jeg slått av pasientens (1) hukommelse, (2) bevissthet, (3) noksiøse aktivering, (4) autonome responser, (5) somatiske responser, (6) hyperalgesi etter kirurgi og (7) immun-inflammatoriske responser?</p>
         <p>De fem første tilsvarer komponentene du kjenner: amnesi, hypnose, nocisepsjon, hemodynamisk stabilitet og akinesi. De to siste, hyperalgesi og immunrespons, er følger av anestesien og kirurgien snarere enn komponenter, og de er grunnen til at listen er lengre enn den klassiske.</p>
         <p><strong>Og listen er eksempler, ikke en endelig liste.</strong> Sleigh sier det selv.</p>
         <p class="small">Kilde: Sleigh 2011</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw4"><span class="bkdot" style="background:#C98A1E"></span> Hvorfor bare de tre øverste er grønne</button><div class="bkd" hidden>
+      <li data-bk="fuSw4"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw4"><span class="bkdot" style="background:#C98A1E"></span> Hvorfor bare de tre øverste er grønne</button><div class="bkd" hidden>
         <p>Fargen er lagt til her og er ikke Sleighs. Den viser hvor langt EEG rekker. Sleigh mener EEG kan svare på <strong>de to til tre første</strong> spørsmålene: hukommelse, bevissthet og noe om noksiøs aktivering. De fire nederste er gule fordi EEG ikke svarer på dem. Autonome responser vurderes med sirkulasjonen, somatiske responser med bevegelse og nevromuskulær monitorering, og hyperalgesi og immunrespons ser du ikke på noen monitor i det hele tatt.</p>
         <p>Det er dette som er den praktiske konsekvensen av bildet. Et tall på skjermen kan ikke svare på sju spørsmål. Sleigh mener derfor at man heller bør utvikle egne monitorer for hvert spørsmål enn én monitor med én skala.</p>
         <p class="small">Kilde: Sleigh 2011. Fargesettingen er tolkning ut fra kilden.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw7"><span class="bkdot" style="background:#8C8577"></span> Hva dette ikke er</button><div class="bkd" hidden>
+      <li data-bk="fuSw7"><button type="button" class="bktog" aria-expanded="false" data-bkgo="fuSw7"><span class="bkdot" style="background:#8C8577"></span> Hva dette ikke er</button><div class="bkd" hidden>
         <p>Sleigh 2011 er en kort lederartikkel i Anesthesiology, altså en tolkning og et bilde, ikke en studie. Den har ingen data og tester ikke modellen mot noe. Sleigh har ikke oppgitt interessekonflikter.</p>
         <p>Bildet er likevel verdt å ha med fordi det gir et brukbart språk for noe som går igjen i kort etter kort: komponentene kommer ved ulike doser, de sitter ulike steder, og midlene treffer dem ulikt.</p>
         <p class="small">Kilde: Sleigh, Anesthesiology 2011;115:1149–50</p></div></li>
@@ -743,16 +744,16 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figur: hvor bevegelse på smertefull stimulering oppstår. Skjematisk, ikke anatomisk nøyaktig.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvKor"><span class="bkdot" style="background:#C98A1E"></span> 1. Korteks: bevissthet, ikke bevegelse</button><div class="bkd" hidden>
+      <li data-bk="mvKor"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvKor"><span class="bkdot" style="background:#C98A1E"></span> 1. Korteks: bevissthet, ikke bevegelse</button><div class="bkd" hidden>
         <p>Bevissthetstap og immobilitet er to ulike komponenter med ulike angrepspunkter. MAC måler ikke bevissthet, det måler ved hvilken konsentrasjon halvparten ikke beveger seg på et kirurgisk stimulus. En pasient kan derfor være uten bevissthet og likevel bevege seg, og motsatt kan en pasient ligge helt i ro og likevel ha bevissthet. Det siste er grunnen til at muskelrelaksantia fjerner det tydeligste tegnet vi har.</p>
         <p class="small">Kilder: Perouansky mfl. 2025; Morgan og Mikhail</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvHjs"><span class="bkdot" style="background:#C45BA8"></span> 2. Hjernestammen: modulerer styrken</button><div class="bkd" hidden>
+      <li data-bk="mvHjs"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvHjs"><span class="bkdot" style="background:#C45BA8"></span> 2. Hjernestammen: modulerer styrken</button><div class="bkd" hidden>
         <p>Hjernestammen genererer ikke tilbaketrekningsrefleksen, men den stiller forsterkningen på den. Nedadstigende baner fra rostrale ventromediale medulla kan både dempe og forsterke den spinale responsen, og Jinks mfl. 2010 viste at disse banene påvirker hvor mye isofluran som trengs for immobilitet. Så hjernestammen er en volumkontroll, ikke en lydkilde.</p>
         <p class="small">Kilde: Jinks mfl. 2010. Rotter og isofluran. Hodet var fiksert, og RVM ble ikke selektivt ødelagt.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvRyg"><span class="bkdot" style="background:#3E9E68"></span> 3. Ryggmargen: her skjer det</button><div class="bkd" hidden>
+      <li data-bk="mvRyg"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvRyg"><span class="bkdot" style="background:#3E9E68"></span> 3. Ryggmargen: her skjer det</button><div class="bkd" hidden>
         <p>Dette er hovedpoenget. Rotter med og uten forhjerne trengte like mye isofluran for å ligge i ro når halen ble klemt. Hos sju rotter ble forhjernen med hjernebarken sugd bort, med et snitt like foran colliculi i midthjernen, slik at hjernestamme og ryggmarg var igjen. MAC endret seg ikke. Gass gir altså immobilitet hovedsakelig i ryggmargen, og for inhalasjonsmidlene betyr hemming i bakhornet mindre enn undertrykking av motorisk utgang fra ventralhornet. Barbiturater virker i større grad over ryggmargsnivå.</p>
         <p class="small">Kilder: Rampil, Mason og Singh 1993; Jinks mfl. 2010; Perouansky mfl. 2025</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvMus"><span class="bkdot" style="background:#C96A47"></span> 4. Muskelen selv: det videoene viser</button><div class="bkd" hidden>
+      <li data-bk="mvMus"><button type="button" class="bktog" aria-expanded="false" data-bkgo="mvMus"><span class="bkdot" style="background:#C96A47"></span> 4. Muskelen selv: det videoene viser</button><div class="bkd" hidden>
         <p>Videoene av froskelår som rykker når man strør salt på dem, viser noe som ligger enda lenger ned enn ryggmargen. Der er det verken hjerne eller ryggmarg igjen. Natriumet depolariserer gjenværende nerveender og muskelfibre direkte, og sammentrekningen drives av ATP som fortsatt er i vevet. Det er altså ikke en refleks i det hele tatt.</p>
         <p><strong>Hvorfor det likevel er verdt å nevne:</strong> det gjør rangstigen tydelig. Bevegelse kan oppstå uten korteks, uten hjernestamme og til og med uten ryggmarg. Jo lenger ned i stigen bevegelsen oppstår, desto mindre sier den om bevissthet. Og det er nettopp derfor bevegelse er et dårlig mål på anestesidybde, og hvorfor det ikke er omvendt heller: at pasienten ligger stille betyr ikke at pasienten er borte.</p>
         <p class="small">Tolkning ut fra kildene. Det er ikke funnet en fagfellevurdert kilde på salt og froskelår, og den er tatt med som illustrasjon, ikke som dokumentasjon.</p></div></li>
@@ -1129,26 +1130,26 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figur: de fire kombinasjonene av opplevelse og erindring. Skjematisk.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ3"><span class="bkdot" style="background:#3E9E68"></span> Nede til venstre: målet</button><div class="bkd" hidden>
+      <li data-bk="awQ3"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ3"><span class="bkdot" style="background:#3E9E68"></span> Nede til venstre: målet</button><div class="bkd" hidden>
         <p>Ingen opplevelse og ingen erindring. Dette er det vi sikter mot, og det pasienten forventer.</p>
         <p>Legg likevel merke til at vi ikke kan se forskjell på dette feltet og feltet til høyre uten å teste responsen. En pasient som ligger stille med lav EEG-indeks kan være i begge.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#C98A1E"></span> Nede til høyre: tilkoblet bevissthet uten erindring</button><div class="bkd" hidden>
+      <li data-bk="awQ4"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#C98A1E"></span> Nede til høyre: tilkoblet bevissthet uten erindring</button><div class="bkd" hidden>
         <p>Pasienten svarer på kommando, men husker ingenting etterpå. Dette er mye vanligere enn awareness med erindring, og det er grunnen til at feltet er stort i figuren.</p>
         <p><strong>Tallene:</strong> i en studie med 260 pasienter ved seks sentre svarte 4,6 %, altså 12 av 260, på kommando etter intubasjon. Fem av de tolv anga smerte. <strong>Ingen av 253 spurte hadde eksplisitt erindring.</strong> I en annen studie av unge voksne svarte 11 %.</p>
         <p>Det er også her hovedusikkerheten ligger: om en respons på kommando tilsvarer opplevelsen hos en våken pasient, er fortsatt uavklart. Se kortene under for innvendingene.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ2"><span class="bkdot" style="background:#C0392B"></span> Oppe til høyre: awareness med erindring</button><div class="bkd" hidden>
+      <li data-bk="awQ2"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ2"><span class="bkdot" style="background:#C0392B"></span> Oppe til høyre: awareness med erindring</button><div class="bkd" hidden>
         <p>Pasienten opplever noe og husker det etterpå. Forekomsten er 0,1 til 0,2 %. Dette er det som rammer enkeltmennesker hardt, og det som gir varige psykiske følger.</p>
         <p>Nevromuskulær blokade er forbundet med både høyere forekomst og mer plagsom awareness. Det er ikke tilfeldig: relaksantia fjerner nettopp det tegnet vi ellers ville sett.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ1"><span class="bkdot" style="background:#8C8577"></span> Oppe til venstre: rapport uten opplevelse</button><div class="bkd" hidden>
+      <li data-bk="awQ1"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ1"><span class="bkdot" style="background:#8C8577"></span> Oppe til venstre: rapport uten opplevelse</button><div class="bkd" hidden>
         <p>Dette feltet ser umulig ut, og det er nettopp poenget. Hvordan kan noen huske noe de ikke opplevde?</p>
         <p>Svaret fra litteraturen er at feltet ikke inneholder ekte episodisk minne, men <em>rapporter</em>: falske minner, drømmer, opplevelser fra oppvåkningen og rekonstruksjon i ettertid. Brice-spørsmålene, som brukes for å avdekke awareness, kan selv fremkalle falske rapporter eller minner, og sanne og falske rapporter lar seg ikke skille pålitelig fra hverandre.</p>
         <p><strong>Og det er her den prinsipielle setningen hører hjemme:</strong> amnesien ved generell anestesi er ikke en primærsvikt i hukommelsen, men en svikt i bevissthet. En bevisst opplevelse som aldri fantes, kan ikke rekonstrueres av hukommelsen i ettertid.</p>
         <p class="small">Se «Minne uten bevissthet?» under Avvik og uenigheter mellom kilder i Kilder-fanen.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awResp"><span class="bkdot" style="background:#4A6E8A"></span> Respons: den tredje størrelsen, og den du måler</button><div class="bkd" hidden>
+      <li data-bk="awResp"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awResp"><span class="bkdot" style="background:#4A6E8A"></span> Respons: den tredje størrelsen, og den du måler</button><div class="bkd" hidden>
         <p>Figuren har to akser, men klinikken har tre. Respons er verken opplevelse eller erindring, det er bare det eneste av de tre du kan observere direkte.</p>
         <p><strong>Og relaksantia fjerner den.</strong> Da står du igjen uten tilgang til noen av de tre størrelsene, og det er derfor den isolerte underarmsteknikken finnes: den gir pasienten én muskel å svare med.</p>
         <p>Omvendt gjelder også: fravær av respons er ikke bevis på fravær av opplevelse. Drømmer og REM-søvn er hverdagslige eksempler på opplevelse uten respons.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#A39B8F"></span> Hva figuren ikke viser</button><div class="bkd" hidden>
+      <li data-bk="awQ4"><button type="button" class="bktog" aria-expanded="false" data-bkgo="awQ4"><span class="bkdot" style="background:#A39B8F"></span> Hva figuren ikke viser</button><div class="bkd" hidden>
         <p>Implisitt hukommelse passer ikke inn i noen av de fire feltene, fordi den ikke er erindring i vanlig forstand. Omtrent en tredjedel av kohortene og studiene viste tegn på den, men tallene gjelder ikke risiko for den enkelte pasient.</p>
         <p>Figuren viser heller ikke tid. En pasient kan flytte seg mellom feltene gjennom et inngrep, og de publiserte forekomsttallene gjelder ulike tidspunkter og ulike populasjoner. De kan derfor ikke legges sammen eller sammenlignes direkte.</p>
         <p class="small">Tolkning ut fra kildene. Se kortene i denne undergruppen for kildene bak hvert tall.</p></div></li>
@@ -1466,24 +1467,24 @@ draw(cv);cv.dataset.drawn='1';})();</script>
     </div>
     <figcaption class="small srckeep" style="font-weight:600">Figur: vekkesystemene. Skjematisk, ikke anatomisk nøyaktig.</figcaption>
     <ul class="brainkey" style="margin:10px 0 0;padding:0;list-style:none">
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arLC"><span class="bkdot" style="background:#F0B9DF"></span> Locus coeruleus: noradrenalin</button><div class="bkd" hidden>
+      <li data-bk="arLC"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arLC"><span class="bkdot" style="background:#F0B9DF"></span> Locus coeruleus: noradrenalin</button><div class="bkd" hidden>
         <p>En liten kjerne i pons, hjernens viktigste kilde til noradrenalin, med brede projeksjoner oppover. Den er sentral for våkenhet og oppmerksomhet, for stressrespons og for modulering av smerte.</p>
         <p><strong>Hvorfor den er spesiell under anestesi:</strong> dexmedetomidin hemmer locus coeruleus, slik at det preoptiske området får hemme vekkesentrene. Det ligner på overgangen til NREM-søvn, og er grunnen til at dexmedetomidin gir et annet bilde enn de GABAerge midlene.</p>
         <p>Og i motsatt retning: en hypotese i litteraturen er at noradrenalinsignalering opprettholder <em>tilkobling</em>, siden GABAerge midler svekker histamin og oreksin, men ikke noradrenalin. Derfor kan alfa2-agonister bidra til å frakoble pasienten. Dette er en hypotese som må testes.</p>
         <p class="small">Se kortene om bevissthet og nettverk i denne undergruppen.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arTMN"><span class="bkdot" style="background:#F7D49A"></span> TMN: histamin, og der GABA treffer</button><div class="bkd" hidden>
+      <li data-bk="arTMN"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arTMN"><span class="bkdot" style="background:#F7D49A"></span> TMN: histamin, og der GABA treffer</button><div class="bkd" hidden>
         <p>Tuberomammillærkjernen i bakre hypothalamus er hjernens histaminkilde og en del av det oppstigende vekkesystemet.</p>
         <p><strong>Dette er angrepspunktet som forklarer mye.</strong> De GABAerge midlene, propofol og benzodiazepiner, svekker histamin og oreksin. Det er en av grunnene til at de gir et annet EEG-bilde enn dexmedetomidin, som i stedet går via noradrenalin og locus coeruleus.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arOx"><span class="bkdot" style="background:#FF9F6E"></span> Oreksin: mest for oppvåkningen</button><div class="bkd" hidden>
+      <li data-bk="arOx"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arOx"><span class="bkdot" style="background:#FF9F6E"></span> Oreksin: mest for oppvåkningen</button><div class="bkd" hidden>
         <p>Oreksinnevronene i laterale hypothalamus stabiliserer våken tilstand. Hos dyr forsinket hemming av oreksinsystemet <strong>oppvåkningen uten å påvirke innledningen</strong>. Det er et godt eksempel på at innledning og oppvåkning ikke er samme prosess baklengs.</p>
         <p>En hypotese i litteraturen er at oreksin- og noradrenalinsystemene stabiliserer overgangen ut av anestesi, og at dette kan forklare hvorfor eldre og pasienter med narkolepsi har mer treghet i oppvåkningen. Det er en hypotese, ikke testede funn.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arVTA"><span class="bkdot" style="background:#B9A5FF"></span> VTA: dopamin, og aktiv oppvåkning</button><div class="bkd" hidden>
+      <li data-bk="arVTA"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arVTA"><span class="bkdot" style="background:#B9A5FF"></span> VTA: dopamin, og aktiv oppvåkning</button><div class="bkd" hidden>
         <p>Det ventrale tegmentale området i midthjernen er en dopaminerg kjerne. Stimulering av mange ulike områder kan reversere anestesi hos dyr, blant annet thalamus, det ventrale tegmentale området, locus coeruleus, parabrakialkjernen, basale forhjerne og prefrontal korteks.</p>
         <p><strong>Merk det siste:</strong> ingen enkelt struktur er nøkkelen. At så mange ulike steder kan vekke et dyr fra anestesi er i seg selv et argument mot at anestesi slår av étt sted.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arPO"><span class="bkdot" style="background:#6FD3E8"></span> Det preoptiske området: bremsen</button><div class="bkd" hidden>
+      <li data-bk="arPO"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arPO"><span class="bkdot" style="background:#6FD3E8"></span> Det preoptiske området: bremsen</button><div class="bkd" hidden>
         <p>Dette er ikke et vekkesystem, det er motsatsen. Området i fremre hypothalamus hemmer vekkesentrene og er det som slår inn når vi sovner fysiologisk.</p>
         <p>Det er derfor det står med i figuren: dexmedetomidin virker ikke ved å døyve korteks direkte, men ved å hemme locus coeruleus slik at denne bremsen får virke. Det er den nærmeste parallellen til ekte søvn blant anestesimidlene, og samtidig en påminnelse om at de andre midlene <em>ikke</em> virker slik.</p></div></li>
-      <li><button type="button" class="bktog" aria-expanded="false" data-bkgo="arRa"><span class="bkdot" style="background:#8FE6B4"></span> Hva dette betyr på stua</button><div class="bkd" hidden>
+      <li data-bk="arRa"><button type="button" class="bktog" aria-expanded="false" data-bkgo="arRa"><span class="bkdot" style="background:#8FE6B4"></span> Hva dette betyr på stua</button><div class="bkd" hidden>
         <p><strong>Ulike midler, ulike angrepspunkter, ulikt EEG.</strong> Propofol, sevofluran og xenon reduserer aktiviteten i thalamus og det oppstigende vekkenettverket. Dexmedetomidin hemmer locus coeruleus. Ketamin hemmer hemmende internevroner og gir en hypergluta­materg tilstand. Det er derfor spektrogrammene ser så forskjellige ut fra middel til middel, og hvorfor én indeks ikke kan dekke dem alle.</p>
         <p><strong>Og hjernestammen er også livsopprettholdende.</strong> De samme områdene som styrer våkenhet ligger tett på dem som styrer pust, sirkulasjon og autonom stabilitet. Det er en del av grunnen til at dypere anestesi ikke er gratis.</p>
         <p class="small">Tolkning ut fra kildene. Se kortene i denne undergruppen for kildene bak hvert punkt.</p></div></li>
@@ -7816,7 +7817,7 @@ const REFS=[
  ['Fisher RS, Cross JH, French JA, mfl. Operational classification of seizure types by the International League Against Epilepsy: Position Paper of the ILAE Commission for Classification and Terminology. Epilepsia 2017;58:522–530.','https://doi.org/10.1111/epi.13670','ILAEs klassifikasjon av anfallstyper: fokal, generalisert eller ukjent start, bevissthet som egen merkelapp, og hvilke eldre begreper som er lagt bort.'],
  ['Trinka E, Cock H, Hesdorffer D, Rossetti AO, Scheffer IE, Shinnar S, Shorvon S, Lowenstein DH. A definition and classification of status epilepticus – Report of the ILAE Task Force on Classification of Status Epilepticus. Epilepsia 2015;56:1515–1523.','https://pubmed.ncbi.nlm.nih.gov/26336950/','Definisjonen av status epilepticus med de to tidspunktene t1 og t2, og en klassifikasjon langs fire akser.'],
  ['Hirsch LJ, Fong MWK, Leitinger M, mfl. American Clinical Neurophysiology Society\'s Standardized Critical Care EEG Terminology: 2021 Version. J Clin Neurophysiol 2021;38:1–29.','https://doi.org/10.1097/WNP.0000000000000806','Definisjonene bak EEG-svaret på intensiv: elektrografisk og elektroklinisk anfall og status, BIRDs, iktal-interiktalt kontinuum og hva sikker evolusjon krever.'],
- ['Hight D, Gaskell AL, Kreuzer M, Voss LJ, García PS, Sleigh JW. Transient electroencephalographic alpha power loss during maintenance of general anaesthesia. Br J Anaesth.','https://boris.unibe.ch/130330','237 pasienter: uventet tap av alfaeffekt hos 31 %, median varighet 103 sekunder, sterkt knyttet til kirurgi i kroppshuler. Forfatterne mener slike tap kan gi et nyttig mål på ikke-undertrykt nocisepsjon. Forfatteren av appen har lest det aksepterte manuskriptet; årgang, volum og sidetall er ikke bekreftet.'],
+ ['Hight D, Gaskell AL, Kreuzer M, Voss LJ, García PS, Sleigh JW. Transient electroencephalographic alpha power loss during maintenance of general anaesthesia. Br J Anaesth 2019;122:635-42.','https://boris.unibe.ch/130330','237 pasienter: uventet tap av alfaeffekt hos 31 %, median varighet 103 sekunder, sterkt knyttet til kirurgi i kroppshuler. Forfatterne mener slike tap kan gi et nyttig mål på ikke-undertrykt nocisepsjon. Forfatteren av appen har lest det aksepterte manuskriptet; årgang, volum og sidetall er ikke bekreftet.'],
  ['Watson PL, Shintani AK, Tyson R, Pandharipande PP, Pun BT, Ely EW. Presence of electroencephalogram burst suppression in sedated, critically ill patients is associated with increased mortality. Crit Care Med 2008;36:3171–7.','https://doi.org/10.1097/CCM.0b013e318186b9ce','Burst suppression hos 39 % av 125 ventilerte intensivpasienter, uten at det var notert hensikt om å indusere det, og med justert hasardratio 2,04 for seksmåneders dødelighet.'],
  ['Bienert A, Kusza K, Wawrzyniak K, mfl. Assessing circadian rhythms in propofol PK and PD during prolonged infusion in ICU patients. J Pharmacokinet Pharmacodyn 2010;37:289–304.','https://doi.org/10.1007/s10928-010-9161-5','Ingen døgnrytme i propofolens farmakokinetikk, farmakodynamikk eller i BIS hos intensivpasienter på kontinuerlig infusjon. Liten studie, 11 pasienter.'],
  ['García PS, Kreuzer M, Hight D, Sleigh JW. Effects of noxious stimulation on the electroencephalogram during general anaesthesia: a narrative review and approach to analgesic titration. Br J Anaesth 2021;126:445–57.','https://doi.org/10.1016/j.bja.2020.10.036','Betaoppvåkning, paradoksal delta-arousal og alfa-dropout som svar på nociseptiv stimulering, at epidural blokade forhindrer responsene, og at kirurgisk stimulering forskyver konsentrasjon-respons-kurven.'],
@@ -9338,7 +9339,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
    if(d) d.hidden=open; li.classList.toggle('on',!open);
   });
  });
- document.querySelectorAll('[data-bkgo]').forEach(function(g){
+ document.querySelectorAll('[data-bkgo]:not(.bktog)').forEach(function(g){
   g.setAttribute('role','button'); g.setAttribute('tabindex','0');
   function go(){
    var li=document.querySelector('[data-bk="'+g.getAttribute('data-bkgo')+'"]');
@@ -9913,8 +9914,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
 </body></html>
 </body></html>
 <script>(function(){
- var L={no:{z:'Forstørr',c:'Lukk',h:'Dra for å flytte. Bruk + og −.',s:'Stillbilde av figuren slik den var.'},
-        en:{z:'Enlarge',c:'Close',h:'Drag to move. Use + and −.',s:'A still of the figure as it was.'}};
+ var L={no:{z:'Forstørr',c:'Lukk',h:'Knip for å zoome. Dra for å flytte. Dobbelttrykk nullstiller.',s:'Stillbilde av figuren slik den var.'},
+        en:{z:'Enlarge',c:'Close',h:'Pinch to zoom. Drag to move. Double-tap resets.',s:'A still of the figure as it was.'}};
  var T=(document.documentElement.lang||'no').slice(0,2)==='en'?L.en:L.no;
  function open(node){
   var ov=document.createElement('div');ov.className='figzoom';
@@ -9939,14 +9940,83 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
    var vb=(node.getAttribute('viewBox')||'0 0 720 420').split(/[\s,]+/);
    ratio=(+vb[2]||720)/(+vb[3]||420);
   }
-  view.appendChild(cp);
+  var wrap=document.createElement('div');wrap.className='fzwrap';
+  wrap.appendChild(cp);view.appendChild(wrap);
   ov.appendChild(bar);ov.appendChild(view);document.body.appendChild(ov);
-  var W0=Math.max(240,window.innerWidth-24);
-  var w=Math.round(Math.max(240,Math.min(W0,(window.innerHeight-130)*ratio)));
-  function set(){ov.style.setProperty('--fzw',w+'px');}
-  set();
-  minus.onclick=function(){w=Math.max(220,Math.round(w/1.35));set();};
-  plus.onclick=function(){w=Math.min(6000,Math.round(w*1.35));set();};
+
+  /* Basisbredden er figuren tilpasset visningen ved skala 1. Zoom og
+     forflytning skjer deretter med transform, slik at knipe-gesten kan
+     styre den direkte uten at sidens egen zoom blandes inn. */
+  var VW=view.clientWidth||Math.max(240,window.innerWidth),
+      VH=view.clientHeight||Math.max(240,window.innerHeight-130);
+  var bw=Math.max(80,Math.min(VW,VH*ratio)), bh=bw/ratio;
+  ov.style.setProperty('--fzw',Math.round(bw)+'px');
+  var MINS=1, MAXS=8, s=1, tx=(VW-bw)/2, ty=(VH-bh)/2;
+
+  function clamp(){
+   var cw=bw*s, ch=bh*s;
+   if(cw<=VW){ tx=(VW-cw)/2; } else { tx=Math.min(0,Math.max(VW-cw,tx)); }
+   if(ch<=VH){ ty=(VH-ch)/2; } else { ty=Math.min(0,Math.max(VH-ch,ty)); }
+  }
+  function draw(){ clamp(); wrap.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; }
+  /* Zoom om et fast punkt i visningen, slik at det punktet ligger stille. */
+  function zoomAt(ns,px,py){
+   ns=Math.max(MINS,Math.min(MAXS,ns));
+   if(ns===s) return;
+   tx=px-(px-tx)*(ns/s); ty=py-(py-ty)*(ns/s); s=ns; draw();
+  }
+  function zoomMid(f){ zoomAt(s*f,VW/2,VH/2); }
+  draw();
+
+  minus.onclick=function(){zoomMid(1/1.35);};
+  plus.onclick=function(){zoomMid(1.35);};
+
+  function pt(t){ var r=view.getBoundingClientRect(); return {x:t.clientX-r.left,y:t.clientY-r.top}; }
+  var pan=null, pin=null, lastTap=0;
+
+  view.addEventListener('touchstart',function(e){
+   if(e.touches.length===2){
+    var a=pt(e.touches[0]), b=pt(e.touches[1]);
+    pin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
+    pan=null; e.preventDefault();
+   }else if(e.touches.length===1){
+    var p=pt(e.touches[0]); pan={x:p.x,y:p.y};
+    var now=Date.now();
+    if(now-lastTap<300){ s=1; tx=(VW-bw)/2; ty=(VH-bh)/2; draw(); lastTap=0; pan=null; e.preventDefault(); }
+    else lastTap=now;
+   }
+  },{passive:false});
+
+  view.addEventListener('touchmove',function(e){
+   if(pin&&e.touches.length===2){
+    var a=pt(e.touches[0]), b=pt(e.touches[1]);
+    var d=Math.hypot(a.x-b.x,a.y-b.y)||1;
+    zoomAt(pin.s0*(d/pin.d),pin.mx,pin.my); e.preventDefault();
+   }else if(pan&&e.touches.length===1){
+    var p=pt(e.touches[0]);
+    tx+=p.x-pan.x; ty+=p.y-pan.y; pan={x:p.x,y:p.y}; draw(); e.preventDefault();
+   }
+  },{passive:false});
+
+  view.addEventListener('touchend',function(e){
+   if(e.touches.length<2) pin=null;
+   if(e.touches.length===0) pan=null;
+  });
+  view.addEventListener('touchcancel',function(){pin=null;pan=null;});
+
+  /* Mus: dra for aa flytte, hjul med Ctrl for aa zoome. */
+  var md=null;
+  view.addEventListener('mousedown',function(e){md={x:e.clientX,y:e.clientY};e.preventDefault();});
+  window.addEventListener('mousemove',function(e){
+   if(!md) return; tx+=e.clientX-md.x; ty+=e.clientY-md.y; md={x:e.clientX,y:e.clientY}; draw();
+  });
+  window.addEventListener('mouseup',function(){md=null;});
+  view.addEventListener('dblclick',function(e){ var p=pt(e); zoomAt(s<2?2:1,p.x,p.y); });
+  view.addEventListener('wheel',function(e){
+   if(!e.ctrlKey&&!e.metaKey) return;
+   var p=pt(e); zoomAt(s*(e.deltaY<0?1.12:1/1.12),p.x,p.y); e.preventDefault();
+  },{passive:false});
+
   function shut(){ov.remove();document.removeEventListener('keydown',esc);}
   function esc(e){if(e.key==='Escape')shut();}
   cl.onclick=shut;document.addEventListener('keydown',esc);
