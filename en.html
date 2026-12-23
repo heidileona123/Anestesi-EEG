@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="fonts.css">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="fonts.css">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.iqMon{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end;background:#0b1716;color:#e8f5f3;border-radius:8px;padding:8px 12px;margin:4px 0 6px}.iqMon div{display:flex;flex-direction:column}.iqMon span{font-size:.72rem;opacity:.75;text-transform:uppercase;letter-spacing:.04em}.iqMon b{font-size:1.15rem;line-height:1.1}.iqMon .iqIdx b{font-size:2.4rem;color:#fff}
 .fb .linkbtn,#iqFb .linkbtn{text-align:left;padding-left:0;margin-top:4px}
 #topbar{position:sticky;top:0;z-index:12;display:flex;justify-content:space-between;gap:8px;margin:0 -18px;padding:calc(6px + env(safe-area-inset-top,0px)) 18px 6px;background:var(--bg);border-bottom:1px solid var(--line)}#topbar[hidden]{display:none}#topbar button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-weight:600;font-size:.92rem;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}#topbar button span{font-size:1.3rem;line-height:1}
@@ -34,13 +34,7 @@ button.term,.term,.linkbtn,.quickbtn,.bktog{white-space:normal;max-width:100%;ov
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anaesthesia and EEG – learning tool</title>
-<link rel="manifest" href="manifest-en.webmanifest">
 <meta name="theme-color" content="#0F6B6B">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 
 
 
@@ -127,7 +121,7 @@ section.panel .subnav button{border-left:3px solid color-mix(in srgb,var(--tc,va
 /* spectrogram */
 .stage{background:#0D1626;border-radius:10px;padding:0;position:relative;overflow:hidden}
 canvas{display:block;width:100%}
-#specCanvas{touch-action:pan-y;cursor:ew-resize}
+#specCanvas{touch-action:pan-y pinch-zoom;cursor:ew-resize}
 .rawwrap{background:#0D1626;border-radius:10px;margin-top:10px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin:8px 0}
 .cbar{height:10px;border-radius:5px;background:linear-gradient(90deg,#101a4a,#1f4e9c,#1fa3a3,#9bd05a,#f5d33f,#f08a2c,#d6372b);margin:4px 0}
@@ -220,14 +214,6 @@ header h1 button:hover{color:var(--accent)}
 body.simple figure.card.inter{display:block!important}
 .headfold{margin:4px 0 8px}
 .headfold>summary{font-size:.92rem;padding:5px 11px}
-.tts-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
-.tts-row .vl{font-size:.9rem;color:var(--muted);font-weight:600}
-.ttsmain{padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
-.ttsmain[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
-.ttsstop{padding:6px 13px;border-radius:999px;border:1.5px solid #C0632F;background:#C0632F;color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
-.ttsbtn{display:none}
-body.tts .ttsbtn{display:inline-flex;align-items:center;gap:5px;margin:8px 0 0;padding:5px 11px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:inherit;font-weight:700;font-size:.84rem;cursor:pointer}
-body.tts .ttsbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink,#fff)}
 .sleepfold{margin:4px 0 14px}
 .sleepfold > summary{font-weight:700}
 .steplad{margin:10px 0 14px}
@@ -252,23 +238,8 @@ body.tts .ttsbtn[aria-pressed="true"]{background:var(--accent);color:var(--accen
  background:color-mix(in srgb,#C0392B 9%,var(--surface));padding:12px 14px;margin-top:4px}
 .ladfoot b{color:#C0392B}
 @media (max-width:420px){.stepbody{padding-left:16px}}
-.figzoombtn{display:block;margin:8px auto 2px;border:1px solid var(--line,#C9D3CF);background:var(--card,#fff);
- color:var(--ink,#14201E);border-radius:999px;padding:7px 16px;font-size:.84375rem;font-weight:600;cursor:pointer}
-.figzoomhost{position:relative}
-.figzoom{position:fixed;inset:0;z-index:9999;background:var(--bg,#EDF0EC);display:flex;flex-direction:column;
- padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.figzoom .fzbar{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line,#C9D3CF)}
-.figzoom .fzbar button{border:1px solid var(--line,#C9D3CF);background:var(--card,#fff);color:var(--ink,#14201E);
- border-radius:10px;padding:8px 14px;font-size:.9375rem;font-weight:600;cursor:pointer;min-width:44px}
-.figzoom .fzbar .fzsp{flex:1 1 auto;font-size:.8125rem;color:var(--muted,#4F615E)}
-.figzoom .fzview{flex:1 1 auto;position:relative;overflow:hidden;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
-.figzoom .fzwrap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
-.figzoom .fzwrap>svg,.figzoom .fzwrap>img{display:block;width:var(--fzw,900px);max-width:none;height:auto;pointer-events:none}
 .bkon>ellipse,.bkon>rect,.bkon>circle,.bkon>path{stroke:var(--ink,#14201E);stroke-width:2.6;paint-order:stroke}
 [data-bkwired]{cursor:pointer}
-.ttsnote{font-size:.84rem;color:var(--muted);margin:4px 0 0}
-.ttsstat{font-size:.78rem;color:var(--muted);margin:3px 0 0;font-family:ui-monospace,Menlo,monospace}
-.ttssel{max-width:16em;padding:5px 9px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:.86rem}
 .tabnow:empty{display:none}
 .tabnow{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:700;font-size:1.04rem;color:var(--accent);margin:2px 0 8px;line-height:1.25}
 body.simple figure.card.inter .brainkey,body.simple figure.card.inter p,body.simple figure.card.inter figcaption{display:block!important}
@@ -3855,6 +3826,45 @@ draw(cv);cv.dataset.drawn='1';})();</script>
   <span class="tag">Devlin et al. Crit Care Med 2018;46:e825–e873</span></div>
   </div>
   </details>
+    <h3>Systemic inflammation changes the EEG in steps, and the steps track severity</h3>
+  <div class="card">
+  <p>The brain is not immunologically isolated, only selectively connected. In severe infection the inflammatory signal arrives by several routes at once, and the EEG often changes before the condition is clinically obvious.<span class="small" style="display:block;margin-top:2px">Sources: Hosokawa 2014</span></p>
+  <ul>
+   <li><strong>The signal enters by four routes, not one.</strong> Vagal afferents report peripheral inflammation upwards without any molecule having to cross a barrier. The circumventricular organs have a thin or absent blood-brain barrier and read the cytokine level in the blood almost directly. Immune-cell trafficking and activation of the HPA axis add to this.</li>
+   <li><strong>Microglia weaken the barrier they are there to protect.</strong> During systemic inflammation the brain's own microglia migrate towards the vessel wall. If the state persists, they phagocytose the astrocytic end-feet and the blood-brain barrier becomes leaky. What begins as defence becomes damage when it lasts.</li>
+   <li><strong>The EEG follows a fixed sequence as the encephalopathy worsens.</strong> First mild slowing in theta (above 4 and below 8 Hz), then diffuse delta (4 Hz or lower), at first intermittent and rhythmic and later continuous and arrhythmic, then generalised triphasic waves, and finally suppression or generalised burst suppression.</li>
+   <li><strong>Mortality follows the same steps.</strong> In bacteraemic patients, mortality has been reported as 0% with a normal EEG, 19% with theta, 36% with delta, 50% with triphasic waves and 67% with suppression or burst suppression. But the patients died of multiorgan failure, not of the encephalopathy: the trace measures how ill the whole body is, it is not the cause of death.<span class="small" style="display:block;margin-top:2px">Source: the figures are reported in a review of sepsis-associated encephalopathy and originate from Young and colleagues 1992. The primary article has not been read by the author of the app.</span></li>
+   <li><strong>Alpha falls before anyone makes the diagnosis.</strong> In patients with pneumonia both the peak frequency and the relative power of the alpha band fell transiently compared with controls. The change came before there was a clinical encephalopathy.<span class="small" style="display:block;margin-top:2px">Source: Hosokawa 2014</span></li>
+   <li><strong>Sedation produces the same picture, and the trace alone does not separate them.</strong> Sedatives cause dose-dependent slowing of the background, and propofol and barbiturates can produce low-amplitude, discontinuous patterns at moderate doses and burst suppression at higher ones. These are the same steps. Background reactivity is what helps: absent reactivity is associated with worse outcome, and it does not disappear in the same way with a moderate dose of propofol.<span class="small" style="display:block;margin-top:2px">Source: Hosokawa 2014</span></li>
+  </ul>
+  <span class="tag">Hosokawa 2014</span>
+  </div>
+
+  <h3>UTI and urosepsis in frail older people: what has actually been shown</h3>
+  <div class="card">
+  <p>That urinary tract infection causes delirium in older people is one of the most repeated claims in clinical practice. It is right for symptomatic infection and wrong for bacteria found without symptoms. The difference changes the treatment.<span class="small" style="display:block;margin-top:2px">Sources: Krinitski 2021, McKenzie 2014, Balogun 2014</span></p>
+  <ul>
+   <li><strong>Symptomatic UTI is clearly associated with delirium.</strong> A systematic review and meta-analysis of 29 studies and 16,618 participants over 65 found an odds ratio of 2.67 (95% confidence interval 2.12 to 3.36), and the association held regardless of confounders.<span class="small" style="display:block;margin-top:2px">Source: Krinitski 2021</span></li>
+   <li><strong>For asymptomatic bacteriuria there is no comparable basis.</strong> The same review found insufficient evidence to conclude on any association between delirium and asymptomatic bacteriuria.<span class="small" style="display:block;margin-top:2px">Source: Krinitski 2021</span></li>
+   <li><strong>The association we think we see may be circular.</strong> The delirium prompts a urine sample. Asymptomatic bacteriuria is very common in older people, particularly in nursing homes, so something is found. The finding is read as the cause, and the improvement that would have come anyway is read as treatment effect.<span class="small" style="display:block;margin-top:2px">Sources: Balogun 2014, McKenzie 2014</span></li>
+   <li><strong>Treating bacteriuria without symptoms can do harm.</strong> The authors of the Am J Med review put it plainly: the widespread belief that asymptomatic bacteriuria causes delirium is harmful. Antibiotics given on that indication drive resistance without documented benefit.<span class="small" style="display:block;margin-top:2px">Source: McKenzie 2014</span></li>
+   <li><strong>Urosepsis is not the same as UTI, and it is the sepsis that reaches the brain.</strong> In urosepsis there is systemic inflammation, with the mechanisms and the EEG course described in the card above. It is systemic illness, not bacteria in the urine, that connects to the brain.</li>
+  </ul>
+  <span class="tag">Krinitski 2021</span> <span class="tag">McKenzie 2014</span> <span class="tag">Balogun 2014</span>
+  </div>
+
+  <h3>Anaphylaxis reaches the brain through perfusion, not through cytokines</h3>
+  <div class="card">
+  <p>An allergic systemic reaction is also inflammation, but the route to the brain is quite different from sepsis, and the time scale is minutes rather than hours to days.<span class="small" style="display:block;margin-top:2px">Sources: Soufras 2014</span></p>
+  <ul>
+   <li><strong>The brain does not have allergic reactions of its own.</strong> IgE does not cross the blood-brain barrier, so the allergic reaction does not take place in brain tissue. Mast cells are nevertheless present in the brain's own vessels, and the mediators they release there can damage the barrier and cause oedema.<span class="small" style="display:block;margin-top:2px">Source: Soufras 2014</span></li>
+   <li><strong>What reaches the brain is the fall in perfusion.</strong> Systemic hypotension, fluid leaving the vascular bed and reduced venous return lower cerebral blood flow. Mast cell mediators such as histamine can in addition cause spasm in cerebral arteries. Both reduce perfusion, and that is what produces the encephalopathy.<span class="small" style="display:block;margin-top:2px">Source: Soufras 2014</span></li>
+   <li><strong>Cerebral infarction occurs but is rare.</strong> It has been described in case reports after anaphylactic shock, attributed to hypoperfusion, endothelial dysfunction and a hypercoagulable state, and particularly in patients with pre-existing vascular disease.</li>
+   <li><strong>On the EEG it resembles ischaemia, not sepsis.</strong> The course follows the perfusion: in quickly and out quickly if the circulation is restored. The steps during falling perfusion are described separately.<span class="small" style="display:block;margin-top:2px">See <button type="button" class="linkbtn" data-jumptab="p-perf" data-jumpsub="isch" data-jumpcard="Ischaemia in the EEG, step by step">Ischaemia in the EEG, step by step</button></span></li>
+   <li><strong>The practical difference from sepsis: here it is the time without perfusion that counts.</strong> In sepsis the encephalopathy develops over hours to days and follows the systemic illness. In anaphylaxis the outcome for the brain is decided by how long the pressure was too low.</li>
+  </ul>
+  <span class="tag">Soufras 2014</span>
+  </div>
   </div><div class="subgrp" data-sub="seiz">
   <div class="card">
   <h3>Simulator: epileptiform patterns in the raw EEG</h3>
@@ -7757,6 +7767,11 @@ function linkIds(t){
           .replace(/PMID[: ]?\s?(\d{6,9})/g,(m,p)=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${p}/" target="_blank" rel="noopener">PMID ${p}</a>`).replace(/\b(PMC\d{5,9})\b/g,(m,p)=>`<a href="https://pmc.ncbi.nlm.nih.gov/articles/${p}/" target="_blank" rel="noopener">${p}</a>`);
 }
 const REFS=[
+ ['Hosokawa K, Gaspard N, Su F, Oddo M, Vincent JL, Taccone FS. Clinical neurophysiological assessment of sepsis-associated brain dysfunction: a systematic review. Crit Care 2014;18:674.','https://doi.org/10.1186/s13054-014-0674-y','Systematic review of EEG and evoked potentials in sepsis. Background abnormalities in most patients. Slowing or suppression and triphasic waves were associated with higher mortality. Quantitative EEG showed a transient fall in peak alpha frequency and relative alpha power in patients with pneumonia.'],
+ ['Krinitski D, Kasina R, Klöppel S, Lenouvel E. Associations of delirium with urinary tract infections and asymptomatic bacteriuria in adults aged 65 and older: a systematic review and meta-analysis. J Am Geriatr Soc 2021.','https://doi.org/10.1111/jgs.17418','29 studies and 16,618 participants. Delirium and symptomatic UTI: OR 2.67 (95% CI 2.12–3.36), independent of confounders. For asymptomatic bacteriuria there was insufficient evidence to conclude.'],
+ ['McKenzie R, Stewart MT, Bellantoni MF, Finucane TE. Bacteriuria in individuals who become delirious. Am J Med 2014;127(4).','https://www.amjmed.com/article/S0002-9343(13)00930-3/fulltext','Argues that asymptomatic bacteriuria does not cause delirium and should not be treated with antibiotics, and that the widespread belief to the contrary is harmful.'],
+ ['Balogun SA, Philbrick JT. Delirium, a symptom of UTI in the elderly: fact or fable? A systematic review. Can Geriatr J 2014;17(1):22–26.','https://doi.org/10.5770/cgj.17.90','Finds the association is probably overestimated, because asymptomatic bacteriuria is very common in older people and looking for UTI in delirious patients nearly always finds something.'],
+ ['Soufras GD, mfl. Brain injury due to anaphylactic shock: broadening manifestations of Kounis syndrome. Int Endod J 2014.','https://doi.org/10.1111/iej.12152','The brain is not struck by the allergic reaction directly, because IgE does not cross the blood-brain barrier. Mast cells in the brain’s vessels can nevertheless damage the barrier. The encephalopathy is due to hypoperfusion, either from systemic hypotension or from spasm in cerebral arteries. The author list has not been checked against the article.'],
  ['Idland AV, Wyller TB, Støen R, Eri LM, Frihagen F, Ræder J, et al. Preclinical amyloid-β and axonal degeneration pathology in delirium. J Alzheimers Dis 2017.','https://doi.org/10.3233/JAD-160461','CSF from 129 hip fracture patients, sampled at spinal anaesthesia. Among those without dementia, those who developed delirium had lower Aβ42 and higher T-tau.'],
  ['Biomarkers of Alzheimer\u2019s disease pathophysiology and delirium. eBioMedicine 2026.','https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964(26)00134-9/fulltext','401 hip fracture patients: those with delirium had lower Aβ42 and higher p-tau and t-tau, all p below 0.001. The author list has not been checked against the article.'],
   ['Salih F, Khatami R, Steinheimer S, Hummel O, Kühn A, Grosse P. Inhibitory and excitatory intracortical circuits across the human sleep-wake cycle using paired-pulse transcranial magnetic stimulation. J Physiol 2005;565(Pt 2):695–701.','https://doi.org/10.1113/jphysiol.2004.082040','Corticospinal excitability is systematically lower in sleep than in wakefulness, with differences between stages.'],
@@ -7967,7 +7982,7 @@ const REFS=[
  ['Catapres (clonidine), FDA label 2010.','https://www.accessdata.fda.gov/drugsatfda_docs/label/2010/017407s033lbl.pdf',''],
  ['Thiopental, SmPC, eMC.','https://www.medicines.org.uk/emc/product/665/smpc/print',''],
  ['Amidate (etomidate), FDA label 2017.','https://www.accessdata.fda.gov/drugsatfda_docs/label/2017/018227s032lbl.pdf',''],
- ['Ultane (sevoflurane), label.','https://medlibrary.org/lib/rx/meds/ultane-1/page/2/','CYP2E1, induction by alcohol and isoniazid.'],
+ ['Ultane (sevoflurane), label.','https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c6e76bc-c964-4955-e0a3-511d3386a9cc','CYP2E1, induction by alcohol and isoniazid.'],
  ['Sublimaze (fentanyl), SmPC, eMC.','https://www.medicines.org.uk/emc/product/9774/smpc/print',''],
  ['Rapifen (alfentanil), SmPC, eMC.','https://www.medicines.org.uk/emc/product/9776/smpc/print',''],
  ['Ultiva (remifentanil), label.','https://medlibrary.org/lib/rx/meds/ultiva/page/11/',''],
@@ -9463,7 +9478,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
    pb.textContent=playing?TXT[0]:TXT[1];
   });
   sl.addEventListener('input',function(){ auto=false; if(!playing){playing=true;pb.setAttribute('aria-pressed','true');pb.textContent=TXT[0];} });
-  sl.addEventListener('dblclick',function(){ auto=true; });
   draw();
  });
 })();
@@ -9745,303 +9759,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-jumpcard]'
  requestAnimationFrame(frame);
 })();
 </script>
-<script>
-/* Opplesing av kort (Web Speech API) */
-(function(){
- var S=window.speechSynthesis;
- var L="en", T={"label": "Read aloud:", "off": "Off", "on": "On", "read": "Read aloud", "reading": "Reading …", "stop": "Stop", "lang": "en-GB", "nosupport": "Your browser does not support speech.", "novoice": "No matching voice is installed on this device. Choose a voice from the list, or add one in the system settings for spoken content.", "voicelabel": "Choose voice", "hello": "Read aloud is on. Press Read aloud on a card to hear it.", "sample": "This is how this voice sounds.", "silent": "Speech was started, but the device produced no audio. Check that the silent switch is off, that the volume is up, and that no other audio is playing. Try choosing a different voice from the list.", "autovoice": "Automatic voice", "dSpeak": "asking for speech", "dStart": "speaking", "dErr": "error:", "dDone": "done", "dFallback": "that voice gave no sound, retrying without it", "dOn": "Status line on. Five taps on Stop turns it off."};
- var header=document.querySelector('header .vmode');
- if(!header) return;
- var row=document.createElement('div'); row.className='tts-row';
- var lbl=document.createElement('span'); lbl.className='vl'; lbl.textContent=T.label;
- var btn=document.createElement('button'); btn.type='button'; btn.className='ttsmain';
- btn.setAttribute('aria-pressed','false'); btn.textContent=T.off;
- var stop=document.createElement('button'); stop.type='button'; stop.className='ttsstop';
- stop.textContent=T.stop; stop.hidden=true;
- var note=document.createElement('p'); note.className='ttsnote'; note.hidden=true;
- var st=document.createElement('p'); st.className='ttsstat'; st.hidden=true;
- var sel=document.createElement('select'); sel.className='ttssel'; sel.hidden=true;
- sel.setAttribute('aria-label',T.voicelabel);
- row.appendChild(lbl); row.appendChild(btn); row.appendChild(sel); row.appendChild(stop);
- header.parentNode.insertBefore(row,header.nextSibling);
- header.parentNode.insertBefore(note,row.nextSibling);
- header.parentNode.insertBefore(st,note.nextSibling);
- if(!S){ btn.disabled=true; note.hidden=false; note.textContent=T.nosupport; return; }
-
- /* Statuslinje: viser hva talemotoren faktisk gjorde */
- var diag=false, slog=[];
- function say(s){ if(!diag) return; slog.push(s); if(slog.length>4) slog.shift();
-  st.hidden=false; st.textContent=slog.join('  ·  '); }
-
- /* voice settes BARE når brukeren selv har valgt en. Paa iOS gjoer et
-    automatisk satt voice-objekt at speak() ofte blir helt stille. */
- var voice=null, current=null, saved=null, primed=false;
- try{ saved=localStorage.getItem('ttsVoice'); }catch(e){}
- function rank(v){
-  var g=(v.lang||'').toLowerCase().replace('_','-');
-  if(L==='nb'){ if(g.indexOf('nb')===0) return 0; if(g.indexOf('no')===0) return 1; if(g.indexOf('nn')===0) return 2;
-   if(g.indexOf('sv')===0) return 3; if(g.indexOf('da')===0) return 4; return 9; }
-  if(g.indexOf('en')===0) return 0; return 9;
- }
- function voices(){ var v=[]; try{ v=S.getVoices()||[]; }catch(e){} return v; }
- function fill(){
-  var vs=voices().slice();
-  sel.innerHTML='';
-  var o0=document.createElement('option'); o0.value=''; o0.textContent=T.autovoice; sel.appendChild(o0);
-  if(!vs.length){ sel.value=''; return; }
-  vs.sort(function(a,b){ var r=rank(a)-rank(b); return r||a.name.localeCompare(b.name); });
-  vs.forEach(function(v){ var o=document.createElement('option');
-   o.value=v.name; o.textContent=v.name+' ('+v.lang+')'; sel.appendChild(o); });
-  if(saved){ var w=vs.filter(function(v){return v.name===saved;})[0];
-   if(w){ voice=w; sel.value=w.name; return; } }
-  sel.value='';
-  var nat=vs.filter(function(v){return rank(v)<=2;}).length;
-  if(!nat){ note.hidden=false; note.textContent=T.novoice; } else { note.hidden=true; }
- }
- fill(); if(S.onvoiceschanged!==undefined) S.onvoiceschanged=function(){ var k=sel.value; fill(); if(k) sel.value=k; };
- sel.addEventListener('change',function(){
-  if(!sel.value){ voice=null; try{ localStorage.removeItem('ttsVoice'); }catch(e){} saved=null; }
-  else { voice=voices().filter(function(v){return v.name===sel.value;})[0]||null;
-   try{ if(voice){ localStorage.setItem('ttsVoice',voice.name); saved=voice.name; } }catch(e){} }
-  hard(); run(T.sample,null);
- });
-
- function textOf(el){
-  var c=el.cloneNode(true);
-  c.querySelectorAll('button,svg,canvas,img,script,style,.ttsbtn,.tag,[aria-hidden="true"],.sfl,.sfp,.heroLbl,div[style*="position:relative"] > span').forEach(function(x){x.remove();});
-  return (c.textContent||'').replace(/\s+/g,' ').trim();
- }
- function clear(){
-  if(current){ current.setAttribute('aria-pressed','false'); current.textContent=T.read; current=null; }
-  stop.hidden=true;
- }
- var queue=[], qi=0, guard=null;
- function hard(){ queue=[]; qi=0; if(guard){clearTimeout(guard);guard=null;} try{ S.cancel(); }catch(e){} clear(); }
- function split(t){
-  var parts=t.match(/[^.!?]+[.!?]*/g)||[t], out=[], buf='';
-  parts.forEach(function(s){ if((buf+s).length>170){ if(buf) out.push(buf.trim()); buf=s; } else buf+=s; });
-  if(buf.trim()) out.push(buf.trim());
-  return out;
- }
- var FB=false;   /* true = voice-objektet gav stillhet, bruk bare lang */
- function utter(txt){
-  var u=new SpeechSynthesisUtterance(txt);
-  try{ if(voice && !FB){ u.voice=voice; u.lang=voice.lang||T.lang; } else { u.lang=T.lang; } }
-  catch(e){ try{ u.lang=T.lang; }catch(e2){} }
-  u.rate=1; u.pitch=1; u.volume=1;
-  return u;
- }
- function step(){
-  if(qi>=queue.length){ clear(); say(T.dDone); return; }
-  var txt=queue[qi++], started=false;
-  var u=utter(txt);
-  u.onstart=function(){ started=true; say(T.dStart+' '+qi+'/'+queue.length); };
-  u.onend=function(){ setTimeout(step,10); };
-  u.onerror=function(e){ say(T.dErr+' '+((e&&e.error)||'?')); setTimeout(step,10); };
-  say(T.dSpeak+' '+qi+'/'+queue.length+(voice&&!FB?' ('+voice.name+')':' ('+T.lang+')'));
-  try{ S.speak(u); }catch(e){ say(T.dErr+' speak()'); clear(); return; }
-  if(guard) clearTimeout(guard);
-  guard=setTimeout(function(){
-   var sp=false; try{ sp=S.speaking||S.pending; }catch(e){}
-   if(started||sp) return;
-   if(voice && !FB){            /* foerste forsoek feilet: droppe voice og proeve igjen */
-    FB=true; say(T.dFallback); qi--; try{ S.cancel(); }catch(e){} setTimeout(step,60); return;
-   }
-   note.hidden=false; note.textContent=T.silent; clear();
-  },1200);
- }
- function run(text,b){
-  queue=split(text); qi=0;
-  if(!queue.length) return;
-  if(b){ current=b; b.setAttribute('aria-pressed','true'); b.textContent=T.reading; }
-  stop.hidden=false;
-  step();
- }
- function speak(el,b){
-  var t=textOf(el); if(!t) return;
-  hard();
-  run(t,b);
- }
- function inject(){
-  document.querySelectorAll('.card, figure.card').forEach(function(c){
-   if(c.querySelector(':scope > .ttsbtn')) return;
-   var b=document.createElement('button'); b.type='button'; b.className='ttsbtn';
-   b.setAttribute('aria-pressed','false'); b.textContent=T.read;
-   b.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(current===b){ hard(); return; }
-    speak(c,b);
-   });
-   c.appendChild(b);
-  });
- }
- btn.addEventListener('click',function(){
-  var on=document.body.classList.toggle('tts');
-  btn.setAttribute('aria-pressed',on?'true':'false');
-  btn.textContent=on?T.on:T.off;
-  if(on){
-   /* Laas opp motoren inne i selve trykket, foer noe annet skjer.
-      Paa iOS maa foerste speak() komme direkte i en brukerhandling. */
-   if(!primed){ primed=true; try{ S.speak(new SpeechSynthesisUtterance(' ')); }catch(e){} }
-   fill(); sel.hidden=false; inject();
-   run(T.hello,null);
-  } else { hard(); note.hidden=true; sel.hidden=true; st.hidden=true; slog=[]; }
- });
- /* Fem trykk paa Stopp slaar paa statuslinjen */
- var taps=0, tapT=null;
- stop.addEventListener('click',function(){
-  hard();
-  taps++; if(tapT) clearTimeout(tapT); tapT=setTimeout(function(){taps=0;},1500);
-  if(taps>=5){ taps=0; diag=!diag; st.hidden=!diag; slog=[];
-   if(diag) st.textContent=T.dOn; }
- });
- document.addEventListener('keydown',function(e){ if(e.key==='Escape') hard(); });
- window.addEventListener('beforeunload',function(){ try{S.cancel();}catch(e){} });
-})();
-</script>
 </body>
 </html>
 
 </body></html>
-<script>(function(){
- var L={no:{z:'Forstørr',c:'Lukk',h:'Knip for å zoome. Dra for å flytte. Dobbelttrykk nullstiller.',s:'Stillbilde av figuren slik den var.'},
-        en:{z:'Enlarge',c:'Close',h:'Pinch to zoom. Drag to move. Double-tap resets.',s:'A still of the figure as it was.'}};
- var T=(document.documentElement.lang||'no').slice(0,2)==='en'?L.en:L.no;
- function open(node){
-  var ov=document.createElement('div');ov.className='figzoom';
-  var bar=document.createElement('div');bar.className='fzbar';
-  var minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','−');
-  var plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','+');
-  var sp=document.createElement('span');sp.className='fzsp';sp.textContent=T.h;
-  var cl=document.createElement('button');cl.type='button';cl.textContent=T.c;
-  bar.appendChild(minus);bar.appendChild(plus);bar.appendChild(sp);bar.appendChild(cl);
-  var view=document.createElement('div');view.className='fzview';
-  var cp, ratio=1.6, tag=node.tagName.toUpperCase();
-  if(tag==='CANVAS'){
-   cp=document.createElement('img');
-   try{ cp.src=node.toDataURL('image/png'); }catch(e){}
-   ratio=(node.width||16)/(node.height||10);
-   sp.textContent=T.h+' '+T.s;
-  }else if(tag==='IMG'){
-   cp=node.cloneNode(true); cp.removeAttribute('style');
-   ratio=(node.naturalWidth||node.width||16)/(node.naturalHeight||node.height||10);
-  }else{
-   cp=node.cloneNode(true); cp.removeAttribute('style');
-   var vb=(node.getAttribute('viewBox')||'0 0 720 420').split(/[\s,]+/);
-   ratio=(+vb[2]||720)/(+vb[3]||420);
-  }
-  var wrap=document.createElement('div');wrap.className='fzwrap';
-  wrap.appendChild(cp);view.appendChild(wrap);
-  ov.appendChild(bar);ov.appendChild(view);document.body.appendChild(ov);
-
-  /* Basisbredden er figuren tilpasset visningen ved skala 1. Zoom og
-     forflytning skjer deretter med transform, slik at knipe-gesten kan
-     styre den direkte uten at sidens egen zoom blandes inn. */
-  var VW=view.clientWidth||Math.max(240,window.innerWidth),
-      VH=view.clientHeight||Math.max(240,window.innerHeight-130);
-  var bw=Math.max(80,Math.min(VW,VH*ratio)), bh=bw/ratio;
-  ov.style.setProperty('--fzw',Math.round(bw)+'px');
-  var MINS=1, MAXS=8, s=1, tx=(VW-bw)/2, ty=(VH-bh)/2;
-
-  function clamp(){
-   var cw=bw*s, ch=bh*s;
-   if(cw<=VW){ tx=(VW-cw)/2; } else { tx=Math.min(0,Math.max(VW-cw,tx)); }
-   if(ch<=VH){ ty=(VH-ch)/2; } else { ty=Math.min(0,Math.max(VH-ch,ty)); }
-  }
-  function draw(){ clamp(); wrap.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')'; }
-  /* Zoom om et fast punkt i visningen, slik at det punktet ligger stille. */
-  function zoomAt(ns,px,py){
-   ns=Math.max(MINS,Math.min(MAXS,ns));
-   if(ns===s) return;
-   tx=px-(px-tx)*(ns/s); ty=py-(py-ty)*(ns/s); s=ns; draw();
-  }
-  function zoomMid(f){ zoomAt(s*f,VW/2,VH/2); }
-  draw();
-
-  minus.onclick=function(){zoomMid(1/1.35);};
-  plus.onclick=function(){zoomMid(1.35);};
-
-  function pt(t){ var r=view.getBoundingClientRect(); return {x:t.clientX-r.left,y:t.clientY-r.top}; }
-  var pan=null, pin=null, lastTap=0;
-
-  view.addEventListener('touchstart',function(e){
-   if(e.touches.length===2){
-    var a=pt(e.touches[0]), b=pt(e.touches[1]);
-    pin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s0:s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};
-    pan=null; e.preventDefault();
-   }else if(e.touches.length===1){
-    var p=pt(e.touches[0]); pan={x:p.x,y:p.y};
-    var now=Date.now();
-    if(now-lastTap<300){ s=1; tx=(VW-bw)/2; ty=(VH-bh)/2; draw(); lastTap=0; pan=null; e.preventDefault(); }
-    else lastTap=now;
-   }
-  },{passive:false});
-
-  view.addEventListener('touchmove',function(e){
-   if(pin&&e.touches.length===2){
-    var a=pt(e.touches[0]), b=pt(e.touches[1]);
-    var d=Math.hypot(a.x-b.x,a.y-b.y)||1;
-    zoomAt(pin.s0*(d/pin.d),pin.mx,pin.my); e.preventDefault();
-   }else if(pan&&e.touches.length===1){
-    var p=pt(e.touches[0]);
-    tx+=p.x-pan.x; ty+=p.y-pan.y; pan={x:p.x,y:p.y}; draw(); e.preventDefault();
-   }
-  },{passive:false});
-
-  view.addEventListener('touchend',function(e){
-   if(e.touches.length<2) pin=null;
-   if(e.touches.length===0) pan=null;
-  });
-  view.addEventListener('touchcancel',function(){pin=null;pan=null;});
-
-  /* Mus: dra for aa flytte, hjul med Ctrl for aa zoome. */
-  var md=null;
-  view.addEventListener('mousedown',function(e){md={x:e.clientX,y:e.clientY};e.preventDefault();});
-  window.addEventListener('mousemove',function(e){
-   if(!md) return; tx+=e.clientX-md.x; ty+=e.clientY-md.y; md={x:e.clientX,y:e.clientY}; draw();
-  });
-  window.addEventListener('mouseup',function(){md=null;});
-  view.addEventListener('dblclick',function(e){ var p=pt(e); zoomAt(s<2?2:1,p.x,p.y); });
-  view.addEventListener('wheel',function(e){
-   if(!e.ctrlKey&&!e.metaKey) return;
-   var p=pt(e); zoomAt(s*(e.deltaY<0?1.12:1/1.12),p.x,p.y); e.preventDefault();
-  },{passive:false});
-
-  function shut(){ov.remove();document.removeEventListener('keydown',esc);}
-  function esc(e){if(e.key==='Escape')shut();}
-  cl.onclick=shut;document.addEventListener('keydown',esc);
- }
- function big(n){
-  var t=n.tagName.toUpperCase();
-  if(t==='CANVAS') return (n.width||0)>=200;
-  if(t==='IMG'){
-   /* figurer som ligger i en lukket fold eller en inaktiv fane har bredde 0 naar
-      skriptet kjoerer, og lazy-lastede bilder har naturalWidth 0. Alle innebygde
-      figurer i appen er store, saa de slipper gjennom paa src alene. */
-   if(/^data:image/.test(n.getAttribute('src')||'')) return true;
-   return (n.naturalWidth||n.width||0)>=200 || (n.getBoundingClientRect().width>=200);
-  }
-  var vb=(n.getAttribute('viewBox')||'').split(/[\s,]+/);
-  return (+vb[2]||0)>=200 || n.getBoundingClientRect().width>=200;
- }
- function attachAll(){
- document.querySelectorAll('section.panel svg, section.panel canvas, section.panel img').forEach(function(n){
-  if(n.closest('.figzoom')) return;
-  if(n.dataset.zoomed) return;
-  if(!big(n)) return;
-  var host=n.parentNode; if(!host || host.dataset.zoomhost) return;
-  host.dataset.zoomhost='1'; n.dataset.zoomed='1';
-  host.classList.add('figzoomhost');
-  var b=document.createElement('button');b.type='button';b.className='figzoombtn';b.textContent=T.z;
-  b.addEventListener('click',function(e){e.stopPropagation();open(n);});
-  host.appendChild(b);
- });
- }
- attachAll();
- window.addEventListener('load',attachAll);
- document.addEventListener('toggle',function(){ setTimeout(attachAll,0); },true);
- document.addEventListener('click',function(e){ if(e.target.closest('nav button,[data-panel],[data-jumptab]')) setTimeout(attachAll,60); },true);
-})();</script>
 
 <script>
 /* Kjernene i figurene er klikkbare, og markeres naar raden er aapen */
